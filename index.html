@@ -28,77 +28,105 @@ body{
 }
 #progress{width:0%;height:100%;background:white;transition:width .1s}
 #percentage{color:white}
+
 header,.hero,section,footer{
  border:1px solid #292929;border-radius:18px;
  margin-bottom:12px;background:#101010;overflow:hidden;
 }
 header{
- display:flex;justify-content:space-between;align-items:center;
- flex-wrap:wrap;gap:15px;padding:18px;
- position:sticky;top:5px;z-index:5;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ padding:18px;position:sticky;top:5px;z-index:5;
 }
 header h2{letter-spacing:2px}
 nav{display:flex;flex-wrap:wrap;gap:13px}
 nav a{color:white;text-decoration:none;font-size:13px}
+
 .hero{text-align:center;padding:65px 15px}
 .hero h1{font-size:34px;margin:20px 0}
 .hero p,.subtitle{color:#aaa}
+
 .btn{
  display:inline-block;margin-top:20px;padding:12px 23px;
  background:white;color:black;border:0;border-radius:25px;
  text-decoration:none;font-weight:bold;cursor:pointer;
 }
+
 section{padding:40px 18px;text-align:center}
 h2{margin-bottom:15px}
 .subtitle{margin-bottom:25px}
+
+/* BIG PHOTO GALLERY */
 .gallery{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
- gap:15px;max-width:950px;margin:auto;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;max-width:1100px;margin:auto;
 }
-.photo-card{background:#181818;padding:10px;border-radius:14px}
+.photo-card{
+ background:#181818;padding:12px;border-radius:14px;
+}
 .photo-card img{
- width:100%;height:230px;object-fit:cover;
- border-radius:10px;cursor:pointer;transition:transform .25s;
+ width:100%;height:380px;
+ object-fit:contain;background:#080808;
+ border-radius:10px;cursor:zoom-in;
+ transition:transform .25s;
 }
-.photo-card img:hover{transform:scale(1.04)}
-.photo-card h3{margin-top:10px}
-.photo-card p{color:#aaa;font-size:13px;margin-top:5px}
+.photo-card img:hover{transform:scale(1.02)}
+.photo-card h3{margin-top:12px}
+.photo-card p{color:#aaa;font-size:13px;margin-top:6px}
+
 .download{
  display:inline-block;margin-top:12px;padding:10px 18px;
  background:white;color:black;border-radius:20px;
  text-decoration:none;font-size:13px;
 }
+
+/* MUSIC AND VIDEOS */
 .media-box{
  max-width:700px;margin:15px auto;padding:20px;
  background:#181818;border-radius:14px;
 }
-.media-box audio,.media-box video{width:100%;margin-top:12px}
+.media-box audio,.media-box video{
+ width:100%;margin-top:12px;
+}
+
+/* INSTAGRAM */
 .social-link{
  display:inline-block;padding:13px 25px;margin:10px;
  border-radius:25px;background:#222;color:white;
  text-decoration:none;
 }
-#qr img{margin-top:20px;background:white;padding:10px}
+
+/* QR CODE */
+#qr img{
+ margin-top:20px;background:white;padding:10px;
+}
+
+/* FOOTER */
 footer{text-align:center;padding:25px;color:#aaa}
+
+/* FULL SCREEN PHOTO */
 #lightbox{
  display:none;position:fixed;inset:0;
- background:rgba(0,0,0,.97);z-index:20;
- justify-content:center;align-items:center;padding:15px;
+ background:rgba(0,0,0,.98);z-index:9999;
+ justify-content:center;align-items:center;padding:10px;
 }
 #largePhoto{
- max-width:100%;max-height:90vh;object-fit:contain;
- touch-action:pan-x pan-y pinch-zoom;
+ max-width:100%;max-height:94vh;
+ width:auto;height:auto;object-fit:contain;
 }
 .close{
- position:absolute;top:15px;right:20px;
- font-size:35px;color:white;background:none;
- border:0;cursor:pointer;
+ position:absolute;top:12px;right:20px;
+ font-size:40px;color:white;background:none;
+ border:0;cursor:pointer;z-index:10000;
 }
+
 @media(max-width:600px){
  header{justify-content:center}
  nav{justify-content:center}
  .hero h1{font-size:27px}
+ .gallery{grid-template-columns:1fr}
+ .photo-card img{height:360px}
 }
 </style>
 </head>
