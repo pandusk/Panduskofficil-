@@ -5,22 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="Pandu SK Official Photo Gallery">
 <title>Pandu SK Official</title>
 
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 html{scroll-behavior:smooth}
 
 body{
- background:#050505;
+ background:#000;
  color:white;
  font-family:Arial,sans-serif;
+ padding:10px;
 }
 
 /* LOADING SCREEN */
@@ -36,32 +32,23 @@ body{
  text-align:center;
 }
 
-.loader-content img{
- width:110px;
- height:110px;
- border-radius:50%;
- object-fit:cover;
- border:3px solid white;
- animation:glow 1.5s infinite alternate;
-}
-
-.loader-content h2{
- margin-top:20px;
- letter-spacing:3px;
+.loader-content h1{
+ font-size:30px;
+ letter-spacing:4px;
 }
 
 .loader-content p{
  color:#aaa;
- margin:12px;
+ margin:15px;
 }
 
 .loading-bar{
  width:220px;
- height:6px;
+ height:7px;
  background:#333;
- border-radius:10px;
+ border-radius:20px;
  overflow:hidden;
- margin:20px auto 10px;
+ margin:20px auto 12px;
 }
 
 #progress{
@@ -73,9 +60,14 @@ body{
 
 #percentage{color:white}
 
-@keyframes glow{
- from{box-shadow:0 0 5px white}
- to{box-shadow:0 0 25px white}
+/* SCREEN BOX */
+
+header,.hero,section,footer{
+ border:1px solid #292929;
+ border-radius:18px;
+ margin-bottom:12px;
+ background:#101010;
+ overflow:hidden;
 }
 
 /* HEADER */
@@ -87,9 +79,8 @@ header{
  flex-wrap:wrap;
  gap:15px;
  padding:18px;
- background:#111;
  position:sticky;
- top:0;
+ top:5px;
  z-index:5;
 }
 
@@ -98,7 +89,7 @@ header h2{letter-spacing:2px}
 nav{
  display:flex;
  flex-wrap:wrap;
- gap:14px;
+ gap:13px;
 }
 
 nav a{
@@ -107,21 +98,11 @@ nav a{
  font-size:13px;
 }
 
-nav a:hover{color:#aaa}
-
 /* HOME */
 
 .hero{
  text-align:center;
- padding:55px 15px;
-}
-
-.logo{
- width:125px;
- height:125px;
- border-radius:50%;
- object-fit:cover;
- border:3px solid white;
+ padding:65px 15px;
 }
 
 .hero h1{
@@ -167,10 +148,9 @@ h2{margin-bottom:15px}
 }
 
 .photo-card{
- background:#151515;
+ background:#181818;
  padding:10px;
  border-radius:14px;
- overflow:hidden;
 }
 
 .photo-card img{
@@ -205,13 +185,13 @@ h2{margin-bottom:15px}
  font-size:13px;
 }
 
-/* MUSIC AND VIDEO */
+/* MUSIC AND VIDEOS */
 
 .media-box{
  max-width:700px;
  margin:15px auto;
  padding:20px;
- background:#151515;
+ background:#181818;
  border-radius:14px;
 }
 
@@ -233,14 +213,20 @@ h2{margin-bottom:15px}
  text-decoration:none;
 }
 
+/* QR CODE */
+
+#qr img{
+ margin-top:20px;
+ background:white;
+ padding:10px;
+}
+
 /* FOOTER */
 
 footer{
  text-align:center;
  padding:25px;
  color:#aaa;
- background:#111;
- margin-top:30px;
 }
 
 /* FULL SCREEN PHOTO */
@@ -274,12 +260,6 @@ footer{
  cursor:pointer;
 }
 
-#qr img{
- margin-top:20px;
- background:white;
- padding:10px;
-}
-
 @media(max-width:600px){
  header{justify-content:center}
  nav{justify-content:center}
@@ -290,16 +270,13 @@ footer{
 
 <body>
 
-<!-- LOADING SCREEN -->
+<!-- LOADING SCREEN WITHOUT DP -->
 
 <div id="loader">
  <div class="loader-content">
 
-  <img src="logo.jpg" alt="SK Logo">
-
-  <h2>PANDU SK OFFICIAL</h2>
-
-  <p>Loading your memories...</p>
+  <h1>PANDU SK</h1>
+  <p>OFFICIAL WEBSITE</p>
 
   <div class="loading-bar">
    <div id="progress"></div>
@@ -329,8 +306,6 @@ footer{
 
 <div class="hero" id="home">
 
-<img class="logo" src="logo.jpg" alt="SK Logo">
-
 <h1>Pandu SK Official</h1>
 
 <p>Moments • Memories • Photography</p>
@@ -355,8 +330,8 @@ A collection of favourite moments
 
 <div class="photo-card">
 
-<img src="logo.jpg"
-alt="SK Logo"
+<img src="photo1.jpg"
+alt="Gallery Photo"
 onclick="openPhoto(this.src)">
 
 <h3>Your memories</h3>
@@ -364,14 +339,14 @@ onclick="openPhoto(this.src)">
 <p>Touch photo to open full screen</p>
 
 <a class="download"
-href="logo.jpg"
+href="photo1.jpg"
 download>
 Download Photo
 </a>
 
 </div>
 
-<!-- ADD MORE PHOTOS HERE -->
+<!-- ADD MORE PHOTO CARDS HERE -->
 
 </div>
 </section>
@@ -396,7 +371,6 @@ Your browser does not support audio.
 </audio>
 
 </div>
-
 </section>
 
 <!-- VIDEOS -->
@@ -417,7 +391,6 @@ Your browser does not support video.
 </video>
 
 </div>
-
 </section>
 
 <!-- INSTAGRAM -->
@@ -477,7 +450,7 @@ Create QR Code
 <p>© 2027 Pandu SK Official</p>
 </footer>
 
-<!-- PHOTO FULL SCREEN -->
+<!-- FULL SCREEN PHOTO -->
 
 <div id="lightbox" onclick="closePhoto()">
 
@@ -493,51 +466,49 @@ onclick="event.stopPropagation()">
 
 </div>
 
-<!-- JAVASCRIPT -->
-
 <script>
 
-/* LOADING ANIMATION */
+/* LOADING */
 
-let progress = 0;
+let progress=0;
 
-const loadingTimer = setInterval(()=>{
+const loadingTimer=setInterval(()=>{
 
- progress += 2;
+ progress+=2;
 
- document.getElementById("progress").style.width =
- progress + "%";
+ document.getElementById("progress").style.width=
+ progress+"%";
 
- document.getElementById("percentage").textContent =
- progress + "%";
+ document.getElementById("percentage").textContent=
+ progress+"%";
 
- if(progress >= 100){
+ if(progress>=100){
 
   clearInterval(loadingTimer);
 
-  document.getElementById("loader").style.display =
+  document.getElementById("loader").style.display=
   "none";
 
  }
 
 },30);
 
-/* OPEN PHOTO */
+/* PHOTO OPEN */
 
 function openPhoto(src){
 
- document.getElementById("largePhoto").src = src;
+ document.getElementById("largePhoto").src=src;
 
- document.getElementById("lightbox").style.display =
+ document.getElementById("lightbox").style.display=
  "flex";
 
 }
 
-/* CLOSE PHOTO */
+/* PHOTO CLOSE */
 
 function closePhoto(){
 
- document.getElementById("lightbox").style.display =
+ document.getElementById("lightbox").style.display=
  "none";
 
 }
@@ -546,12 +517,12 @@ function closePhoto(){
 
 function createQR(){
 
- const url = window.location.href;
+ const url=window.location.href;
 
- document.getElementById("qr").innerHTML =
+ document.getElementById("qr").innerHTML=
 
  '<img width="200" alt="Website QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='
- + encodeURIComponent(url) + '">';
+ +encodeURIComponent(url)+'">';
 
 }
 
