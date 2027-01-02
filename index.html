@@ -47,7 +47,7 @@ nav a{color:white;text-decoration:none;font-size:13px}
 .hero p,.subtitle{color:#aaa}
 
 .btn{
- display:inline-block;margin-top:20px;padding:12px 23px;
+ display:inline-block;margin:10px 5px 0;padding:12px 23px;
  background:white;color:black;border:0;border-radius:25px;
  text-decoration:none;font-weight:bold;cursor:pointer;
 }
@@ -163,6 +163,11 @@ footer{text-align:center;padding:25px;color:#aaa}
 <h1>Pandu SK Official</h1>
 <p>Moments • Memories • Photography</p>
 <a class="btn" href="#gallery">Explore Gallery</a>
+
+<!-- 7. SHARE WEBSITE BUTTON -->
+<button class="btn" onclick="shareWebsite()">
+📤 Share Website
+</button>
 </div>
 
 <!-- PHOTO GALLERY -->
@@ -226,11 +231,19 @@ Your browser does not support video.
 <section id="instagram">
 <h2>Instagram</h2>
 <p class="subtitle">Follow me on Instagram</p>
+
 <a class="social-link"
 href="https://www.instagram.com/thepandusk/"
 target="_blank" rel="noopener">
 Instagram @thepandusk
 </a>
+
+<!-- 35. COPY INSTAGRAM PROFILE LINK -->
+<button class="social-link"
+onclick="copyInstagramLink()">
+🔗 Copy Instagram Profile Link
+</button>
+
 </section>
 
 <!-- ABOUT ME -->
@@ -298,6 +311,42 @@ function createQR(){
  document.getElementById("qr").innerHTML=
  '<img width="200" alt="Website QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='
  +encodeURIComponent(url)+'">';
+}
+
+/* 7. SHARE WEBSITE */
+async function shareWebsite(){
+ const shareData={
+  title:"Pandu SK Official",
+  text:"Visit my Pandu SK Official website!",
+  url:window.location.href
+ };
+
+ try{
+  if(navigator.share){
+   await navigator.share(shareData);
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(window.location.href);
+   alert("Website link copied!");
+  }else{
+   prompt("Copy your website link:",window.location.href);
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   alert("Unable to share. Please try again.");
+  }
+ }
+}
+
+/* 35. COPY INSTAGRAM PROFILE LINK */
+async function copyInstagramLink(){
+ const instagramURL="https://www.instagram.com/thepandusk/";
+
+ try{
+  await navigator.clipboard.writeText(instagramURL);
+  alert("Instagram profile link copied!");
+ }catch(error){
+  prompt("Copy Instagram profile link:",instagramURL);
+ }
 }
 
 </script>
