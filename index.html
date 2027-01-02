@@ -5,10 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PANDU SK Official</title>
-
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -16,47 +14,39 @@ body {
   color: white;
   transition: 0.3s;
 }
-
 header {
   background: linear-gradient(135deg,#101b3d,#3159a8);
   text-align: center;
   padding: 45px 15px;
 }
-
 nav {
   background: white;
   padding: 18px;
   text-align: center;
 }
-
 nav a {
   color: #234b91;
   text-decoration: none;
   margin: 8px;
   font-weight: bold;
 }
-
 main {
   max-width: 1000px;
   margin: auto;
   padding: 20px;
 }
-
 h2, .intro { text-align: center; }
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 20px;
   margin-top: 25px;
 }
-
 .gallery img {
   width: 100%;
   border-radius: 18px;
   box-shadow: 0 5px 18px #0005;
 }
-
 .feature, #about {
   text-align: center;
   margin: 25px auto;
@@ -65,7 +55,6 @@ h2, .intro { text-align: center; }
   background: rgba(255,255,255,0.12);
   border-radius: 15px;
 }
-
 button {
   padding: 12px 20px;
   margin: 8px;
@@ -75,23 +64,16 @@ button {
   color: white;
   cursor: pointer;
 }
-
-input {
-  max-width: 95%;
-  margin: 12px;
-}
-
+input { max-width: 95%; margin: 12px; }
 audio, video {
   max-width: 100%;
   width: 100%;
   margin-top: 15px;
 }
-
 .dark { background: #111827; }
 .dark nav { background: #263247; }
 .dark nav a { color: white; }
 .dark .feature, .dark #about { background: #263247; }
-
 footer {
   text-align: center;
   padding: 25px;
@@ -99,7 +81,6 @@ footer {
 }
 </style>
 </head>
-
 <body>
 
 <header id="home">
@@ -113,10 +94,10 @@ footer {
   <a href="#music">Music</a>
   <a href="#videos">Videos</a>
   <a href="#about">About</a>
+  <a href="#instagram">Instagram</a>
 </nav>
 
 <main>
-
 <h2 id="gallery">📸 My Photo Gallery</h2>
 <p class="intro">Welcome to Pandu SK Official</p>
 
@@ -150,6 +131,14 @@ footer {
   <p>PANDU SK Official</p>
 </section>
 
+<section class="feature" id="instagram">
+  <h2>📸 Follow Me on Instagram</h2>
+  <p>@thepandusk</p>
+  <a href="https://www.instagram.com/thepandusk/"
+     target="_blank" rel="noopener noreferrer">
+    <button>Open Instagram</button>
+  </a>
+</section>
 </main>
 
 <footer>
@@ -171,7 +160,5 @@ document.getElementById("videoFile").onchange = function() {
   }
 };
 </script>
-
 </body>
 </html>
-
