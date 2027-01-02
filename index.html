@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,6 +88,43 @@ h2, .intro { text-align: center; }
   width: 100%;
   border-radius: 18px;
   box-shadow: 0 5px 18px #0005;
+  cursor: zoom-in;
+  transition: transform .2s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+}
+
+/* Full Screen Photo Viewer */
+#photoLightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  padding: 20px;
+  background: rgba(0,0,0,.92);
+  align-items: center;
+  justify-content: center;
+}
+
+#photoLightbox.open {
+  display: flex;
+}
+
+#photoLightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+#closeLightbox {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 28px;
+  background: #3456a4;
 }
 
 .feature, #about {
@@ -110,7 +146,10 @@ button {
   cursor: pointer;
 }
 
-input { max-width: 95%; margin: 12px; }
+input {
+  max-width: 95%;
+  margin: 12px;
+}
 
 audio, video {
   max-width: 100%;
@@ -121,7 +160,9 @@ audio, video {
 .dark { background: #111827; }
 .dark nav { background: #263247; }
 .dark nav a { color: white; }
-.dark .feature, .dark #about { background: #263247; }
+.dark .feature, .dark #about {
+  background: #263247;
+}
 
 footer {
   text-align: center;
@@ -159,9 +200,15 @@ footer {
 <h2 id="gallery">📸 My Photo Gallery</h2>
 <p class="intro">Welcome to Pandu SK Official</p>
 
+<!-- Existing Photos -->
 <div class="gallery">
-  <img src="Picsart_27-01-02_00-17-35-076.jpg" alt="Pandu SK Photo">
-  <img src="Picsart_27-01-02_12-26-29-864.jpg" alt="Pandu SK Photo 2">
+  <img
+    src="Picsart_27-01-02_00-17-35-076.jpg"
+    alt="Pandu SK Photo">
+
+  <img
+    src="Picsart_27-01-02_12-26-29-864.jpg"
+    alt="Pandu SK Photo 2">
 </div>
 
 <section class="feature" id="music">
@@ -200,11 +247,23 @@ footer {
 
 </main>
 
+<!-- Photo Viewer -->
+<div id="photoLightbox" role="dialog"
+     aria-modal="true" aria-label="Photo viewer">
+
+  <button id="closeLightbox"
+          type="button"
+          aria-label="Close photo">×</button>
+
+  <img id="lightboxImage" src="" alt="Enlarged photo">
+</div>
+
 <footer>
   © 2027 PANDU SK Official
 </footer>
 
 <script>
+/* Music Player */
 document.getElementById("musicFile").onchange = function() {
   if (this.files[0]) {
     document.getElementById("musicPlayer").src =
@@ -212,6 +271,7 @@ document.getElementById("musicFile").onchange = function() {
   }
 };
 
+/* Videos Player */
 document.getElementById("videoFile").onchange = function() {
   if (this.files[0]) {
     document.getElementById("videoPlayer").src =
@@ -219,10 +279,47 @@ document.getElementById("videoFile").onchange = function() {
   }
 };
 
-// Hide loading screen after website loads
+/* Open Photos */
+const photoLightbox =
+  document.getElementById("photoLightbox");
+
+const lightboxImage =
+  document.getElementById("lightboxImage");
+
+document.querySelectorAll(".gallery img").forEach(function(photo) {
+  photo.addEventListener("click", function() {
+    lightboxImage.src = photo.src;
+    lightboxImage.alt = photo.alt;
+    photoLightbox.classList.add("open");
+  });
+});
+
+/* Close Photo */
+function closePhotoViewer() {
+  photoLightbox.classList.remove("open");
+  lightboxImage.src = "";
+}
+
+document.getElementById("closeLightbox")
+  .addEventListener("click", closePhotoViewer);
+
+photoLightbox.addEventListener("click", function(event) {
+  if (event.target === photoLightbox) {
+    closePhotoViewer();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhotoViewer();
+  }
+});
+
+/* Loading Screen */
 window.addEventListener("load", function() {
   setTimeout(function() {
-    document.getElementById("pageLoader").classList.add("hidden");
+    document.getElementById("pageLoader")
+      .classList.add("hidden");
   }, 900);
 });
 </script>
