@@ -82,18 +82,11 @@ footer {
 <div class="gallery" id="photoGallery"></div>
 
 <script>
-const upload = document.getElementById("photoUpload");
-const gallery = document.getElementById("photoGallery");
-
-upload.addEventListener("change", function() {
-  for (const file of this.files) {
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.style.width = "100%";
-    img.style.borderRadius = "16px";
-    gallery.appendChild(img);
-  }
-});
+<div class="gallery">
+  <img src="Picsart_27-01-02_00-17-35-076.jpg"
+       alt="Pandu SK photo"
+       style="width:100%; border-radius:16px;">
+</div>
 </script>
 
   </div>
