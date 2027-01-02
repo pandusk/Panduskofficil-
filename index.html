@@ -76,10 +76,26 @@ footer {
   <h2 id="gallery">My Photo Gallery</h2>
   <p class="intro">Welcome to Pandu SK Official</p>
   <div class="gallery">
-    <div class="photo">Photo 1</div>
-    <div class="photo">Photo 2</div>
-    <div class="photo">Photo 3</div>
-    <div class="photo">Photo 4</div>
+    
+<input type="file" id="photoUpload" accept="image/*" multiple>
+
+<div class="gallery" id="photoGallery"></div>
+
+<script>
+const upload = document.getElementById("photoUpload");
+const gallery = document.getElementById("photoGallery");
+
+upload.addEventListener("change", function() {
+  for (const file of this.files) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.style.width = "100%";
+    img.style.borderRadius = "16px";
+    gallery.appendChild(img);
+  }
+});
+</script>
+
   </div>
   <h2 id="about" style="margin-top:40px">About</h2>
   <p class="intro">Welcome to my personal photo collection.</p>
