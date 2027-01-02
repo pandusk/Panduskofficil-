@@ -1,328 +1,71 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANDU SK Official</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Pandu SK Official — Moments, Memories and Photography">
+<link rel="preconnect" href="https://pandusk.github.io" crossorigin>
+<title>Pandu SK Official | Photo Gallery</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #064e3b;
-  color: white;
-  transition: 0.3s;
-}
-
-/* Loading Animation */
-#pageLoader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  background: linear-gradient(135deg,#101b3d,#064e3b);
-  transition: opacity .5s ease, visibility .5s ease;
-}
-
-#pageLoader.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-spinner {
-  width: 48px;
-  height: 48px;
-  border: 5px solid rgba(255,255,255,.25);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-header {
-  background: linear-gradient(135deg,#101b3d,#3159a8);
-  text-align: center;
-  padding: 45px 15px;
-}
-
-nav {
-  background: white;
-  padding: 18px;
-  text-align: center;
-}
-
-nav a {
-  color: #234b91;
-  text-decoration: none;
-  margin: 8px;
-  font-weight: bold;
-}
-
-main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
-}
-
-h2, .intro { text-align: center; }
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.gallery img {
-  width: 100%;
-  border-radius: 18px;
-  box-shadow: 0 5px 18px #0005;
-  cursor: zoom-in;
-  transition: transform .2s ease;
-}
-
-.gallery img:hover {
-  transform: scale(1.02);
-}
-
-/* Full Screen Photo Viewer */
-#photoLightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  padding: 20px;
-  background: rgba(0,0,0,.92);
-  align-items: center;
-  justify-content: center;
-}
-
-#photoLightbox.open {
-  display: flex;
-}
-
-#photoLightbox img {
-  max-width: 95%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-#closeLightbox {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  font-size: 28px;
-  background: #3456a4;
-}
-
-.feature, #about {
-  text-align: center;
-  margin: 25px auto;
-  padding: 25px;
-  max-width: 700px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 15px;
-}
-
-button {
-  padding: 12px 20px;
-  margin: 8px;
-  border: 0;
-  border-radius: 10px;
-  background: #3456a4;
-  color: white;
-  cursor: pointer;
-}
-
-input {
-  max-width: 95%;
-  margin: 12px;
-}
-
-audio, video {
-  max-width: 100%;
-  width: 100%;
-  margin-top: 15px;
-}
-
-.dark { background: #111827; }
-.dark nav { background: #263247; }
-.dark nav a { color: white; }
-.dark .feature, .dark #about {
-  background: #263247;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #101b3d;
-}
+:root{--bg:#050505;--panel:#111;--muted:#aaa;--accent:#7257ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section{content-visibility:auto;contain-intrinsic-size:1px 600px}
+img{max-width:100%;height:auto}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 7%;border-bottom:1px solid #222;position:sticky;top:0;background:#050505ee;backdrop-filter:blur(12px);z-index:2}
+.brand{font-weight:800;letter-spacing:1.5px} .brand span{color:#8b78ff}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{min-height:70vh;display:grid;place-items:center;text-align:center;padding:55px 20px;background:radial-gradient(ellipse at 50% 65%,#24165d 0%,#0b0920 24%,#050505 62%)}
+.logo{width:min(250px,55vw);height:auto;border-radius:12px;display:block;margin:0 auto 24px;box-shadow:0 0 35px #5540ff44}
+h1{font-size:clamp(34px,7vw,68px);margin:0 0 12px;letter-spacing:1px}
+.hero p{color:#bbb;margin:0 0 25px}
+.btn{display:inline-block;padding:12px 22px;border:1px solid #7662ff;border-radius:30px;color:#fff;text-decoration:none;background:#21175b}
+section{padding:55px 7%} .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:24px}
+h2{font-size:30px;margin:0} .sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.tile{min-height:220px;border:1px solid #292929;border-radius:14px;background:linear-gradient(135deg,#17132d,#101010);display:grid;place-items:center;text-align:center;padding:20px;color:#aaa}
+.tile strong{display:block;color:#fff;margin-bottom:7px}
+footer{border-top:1px solid #222;text-align:center;padding:25px;color:#888;font-size:13px}
+@media(max-width:600px){header{padding:15px 5%}nav a{margin-left:12px;font-size:12px}section{padding:40px 5%}}
+.qr-section{text-align:center}
+.qr-card{max-width:360px;margin:0 auto;padding:24px;border:1px solid #292929;border-radius:18px;background:linear-gradient(135deg,#17132d,#101010)}
+.qr-image{display:block;width:min(240px,100%);height:auto;margin:0 auto 14px;padding:10px;background:#fff;border-radius:12px}
+.qr-card p{color:#bbb;font-size:14px}
+.qr-url{overflow-wrap:anywhere;font-size:12px!important}
 </style>
 </head>
-
 <body>
-
-<!-- Loading Screen -->
-<div id="pageLoader">
-  <div class="loader-spinner"></div>
-  <h2>PANDU SK Official</h2>
-  <p>Loading...</p>
-</div>
-
-<header id="home">
-  <h1>PANDU SK</h1>
-  <p>Moments • Memories • Photography</p>
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#gallery">Photos</a>
-  <a href="#music">Music</a>
-  <a href="#videos">Videos</a>
-  <a href="#about">About</a>
-  <a href="#instagram">Instagram</a>
-</nav>
-
+<header><div class="brand">PANDU <span>SK</span></div><nav><a href="#home">Home</a><a href="#gallery">Gallery</a></nav></header>
 <main>
-
-<h2 id="gallery">📸 My Photo Gallery</h2>
-<p class="intro">Welcome to Pandu SK Official</p>
-
-<!-- Existing Photos -->
-<div class="gallery">
-  <img
-    src="Picsart_27-01-02_00-17-35-076.jpg"
-    alt="Pandu SK Photo">
-
-  <img
-    src="Picsart_27-01-02_12-26-29-864.jpg"
-    alt="Pandu SK Photo 2">
+<section class="hero" id="home">
+<div>
+<img class="logo" fetchpriority="high" decoding="async" src="data:image/jpeg;base64,UklGRlgaAABXRUJQVlA4WAoAAAAgAAAA/wUA/wUASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggahgAABAcAp0BKgAGAAY+bTaaSbIjK6EgVigKQA2JaW7hd2Ed++PoxyM4f55XRgZMJkK/ov+5du/+H5aZQj7Q349q3/O8HZmn9WPZ0mxd79a1MN6C/rL0cutD6IACnwQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQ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Sa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRb6AAD+/+y8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKcCoY//vklHVd1HYsZzq3di3V78uZTnzG/Y36gGfiY12zPoWfNpX9miXRR4KgnNwGd3SeSso//b3GxKIgrPG4HbikH15sU8fX/9ykjkDDd9s2LjmxbZQHgXxuKEhiezwACVDNSf/8Yq3rdM2UeLAXxpaaZIjgP93m1oLiEaM2TIP2W5I/Jsn+i2BTgClXnnckTnvmIz+XI44ylPOhnCO7NhZYioBqUrzDXz5PITMX3qP7F/+p6cfTpHryTB8Tx2J7btsxoBP1ytr9g5JW9qO2izNQ81fBtkA6szaP7O3sLExKBcIJmQAUw2zz4PSPuJ6LpsJ++I5xQACU5HVH+2EMQ6q4fiwMqNPCpfcgxtp0zHJCVjMwTLjTziyrI0kQCxlbIKjE4/Y8pA9s+I2SjcA3BnA1aZbA9I5k38+tI7+5QzkWouCv7X4MPHXje2yfPuCStN7Z7UEGC3RJU0TyMv4WtsAAILsDqQy22slILHWW9jENo58UnZGYWGrFGXsVkY8dpiwzQdteSoxa/V4DEs55b6baUxqqU2Vg+2u/M4j/RowxwYPzQeeGYUDceDUohF9rrIw3CX5Qr/W9uNZLuI+GIbhFLMv4/mS1zZvZoXGIk9eEL7N4v4yVQ9NXQGR9Ah//nrBoMoG6TeOHnKNXPPk+cH3QECACPjBbAr3ZC5MwbFF5ByaiAKY90ooZ9SzaJeybAaX80DivaKSCbBfZLuJO0R53Guj5jQ8d1QPJI0roglCgWu6YsvhJ+dg2QELIdCbAzqBmK36ZSMk5bXnDubVoiJ0fQ+axUZYsh8NWpOerjos6VifCYr0yLXvGl+Fz4nmhVfQtRxqJuvc10ba9rLwWF/cV2br2y+6qMvqUggQASaJyyglcDWx+EOcQPdP4Wbz+EZ76tn5ghdcEolG3inqBlpFWWRxECBdFhJfwaQ1sBeOji1cZy5O8HSrD97j7T0C6jhjQMnLfVLoeWAtO7LFvEI+YSI6FaabKoO4BUvDoIV5/5SpUsmn4vZFRgWkfdT1Fp36/xpqnTwaXQthByVDw4et1tSBwYkWfW1tJytKZ1Az+1/ZbY/hbZT4Xis+nC2iVjqEsKzEyj2ZHOy3aJ+Vi7/YAp/XHzffi60Va11K0gYYRr9zX05eaBABKvQI+ldHXmhnBEM3z+3HQduj8MnPUA8nabecGQl1XaQ3MyQyk7XHTyDtyhSvSTv20r1BZ6ytyhEXJ6qbQZ5rszzebs+5JBEwXZKFnI8t6W5j+TU+e83VViMlOgJ+FxmSR6uFLZiDE1yWu7Xyb62fCtLJzLhDiv3k4tSGjpDC75lpNksgtKVB+/yv0/bX7aNok0klLaf4bGf//r1ANqL7dtWfAdsfZhTur+in5QCfoZaiPDgt3STGL0YeOleSwny+jcGv83p2i5VcZmMQEfAG5D5ulgHaNy9ryHQ1eW56evw1z3wTOM4iM07h+juvTetq+H4iHaTVc5dBy6z7guTWjalAQiLb4Dgu0DRulOm2PjWYwADmBmPweE9XlJcdA5oS7Xnb6o/ElVyJ6hJIiVPtcXANk49fOHpeUl0IOqlb7lgrxca742sUxjTbOX3JmsaSl5uB2mS3NYzALNY36hGracq01pY5bIA8zNFZ7e9AQXvtP/Tr6/9iIt+P9wt2yMOjR6M8Zbwk9/5/4r4WYgG56tqrCmphM81VsinL6lym5mEz+SJDTfJjnn3lZFMaQ2zNpEgR+5rXf7Zf/H/Fw53x5MT/vwUz/weBgSuUzR5baasi5MT0npO7j66qstFcWs0w5jdii78OVdheF0mef0aSScCL4iiL0RAG87qmlzewyMwhMXYOXcngacyhxCm9bearb/Xv+gdY/g239aJ8WurdrEKq8hedNvaUTShk5Ij0VzgX+UMyR/vn3gaJ/fk+bY0vKjZjfEldXkovscoz4ENivMeWAEnKE3kPtvTa99UwNO1Gb59uc4ZnWfxOlxVJ14XX6XT26Oh4PHhjwglvQ0liuoATQqIgzoYzunLj3aazL4UUIFr5W6mWr4AqwMJist4f+5pcHR5NMtP6YMjg8ED3/SH4hHxqAAAAFcoaEgDi0DyzUNwdg1R0J+5QVF5YgUm/0zrCb1Hw1UgHYNwnpfo6Ip+3OKkUbuL++n4ZKxSFBU3K4/oipFRKwCJ5OGAKr+nrVId34OCf+6SaAAFDSLkZUX0nSE5x+CPCdL6P5KG6AJzUZmBVNT4wyQjZqgAAADOiJAa/MGowLXTve9qqB/FYwifLgQAEjR8RALpvuzp2DZmsSLcXE/MiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt="SK logo">
+<h1>Pandu SK Official</h1>
+<p>Moments • Memories • Photography</p>
+<a class="btn" href="#gallery">Explore Gallery</a>
 </div>
-
-<section class="feature" id="music">
-  <h2>🎵 Music Player</h2>
-  <input type="file" id="musicFile" accept="audio/*">
-  <audio id="musicPlayer" controls></audio>
 </section>
-
-<section class="feature" id="videos">
-  <h2>🎥 Videos Player</h2>
-  <input type="file" id="videoFile" accept="video/*">
-  <video id="videoPlayer" controls></video>
+<section id="gallery">
+<div class="section-head"><div><h2>Photo Gallery</h2><div class="sub">A collection of favourite moments</div></div></div>
+<div class="grid">
+<figure class="photo-card"><img loading="lazy" decoding="async" src="data:image/jpeg;base64,UklGRlgaAABXRUJQVlA4WAoAAAAgAAAA/wUA/wUASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggahgAABAcAp0BKgAGAAY+bTaaSbIjK6EgVigKQA2JaW7hd2Ed++PoxyM4f55XRgZMJkK/ov+5du/+H5aZQj7Q349q3/O8HZmn9WPZ0mxd79a1MN6C/rL0cutD6IACnwQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQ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Sa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7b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" alt="SK logo photo"><figcaption>SK Logo</figcaption></figure>
+<div class="tile"><div><strong>Your memories</strong>More photos can be added here.</div></div>
+<div class="tile"><div><strong>Pandu SK</strong>Personal photo collection.</div></div>
+</div>
 </section>
-
-<section class="feature">
-  <h2>🌙 Dark Mode</h2>
-  <button onclick="document.body.classList.toggle('dark')">
-    Toggle Dark Mode
-  </button>
-</section>
-
-<section id="about">
-  <h2>About Me</h2>
-  <p>Welcome to my personal website.</p>
-  <p>PANDU SK Official</p>
-</section>
-
-<section class="feature" id="instagram">
-  <h2>📸 Follow Me on Instagram</h2>
-  <p>@thepandusk</p>
-  <a href="https://www.instagram.com/thepandusk/"
-     target="_blank" rel="noopener noreferrer">
-    <button>Open Instagram</button>
-  </a>
-</section>
-
 </main>
 
-<!-- Photo Viewer -->
-<div id="photoLightbox" role="dialog"
-     aria-modal="true" aria-label="Photo viewer">
-
-  <button id="closeLightbox"
-          type="button"
-          aria-label="Close photo">×</button>
-
-  <img id="lightboxImage" src="" alt="Enlarged photo">
-</div>
-
-<footer>
-  © 2027 PANDU SK Official
-</footer>
-
-<script>
-/* Music Player */
-document.getElementById("musicFile").onchange = function() {
-  if (this.files[0]) {
-    document.getElementById("musicPlayer").src =
-      URL.createObjectURL(this.files[0]);
-  }
-};
-
-/* Videos Player */
-document.getElementById("videoFile").onchange = function() {
-  if (this.files[0]) {
-    document.getElementById("videoPlayer").src =
-      URL.createObjectURL(this.files[0]);
-  }
-};
-
-/* Open Photos */
-const photoLightbox =
-  document.getElementById("photoLightbox");
-
-const lightboxImage =
-  document.getElementById("lightboxImage");
-
-document.querySelectorAll(".gallery img").forEach(function(photo) {
-  photo.addEventListener("click", function() {
-    lightboxImage.src = photo.src;
-    lightboxImage.alt = photo.alt;
-    photoLightbox.classList.add("open");
-  });
-});
-
-/* Close Photo */
-function closePhotoViewer() {
-  photoLightbox.classList.remove("open");
-  lightboxImage.src = "";
-}
-
-document.getElementById("closeLightbox")
-  .addEventListener("click", closePhotoViewer);
-
-photoLightbox.addEventListener("click", function(event) {
-  if (event.target === photoLightbox) {
-    closePhotoViewer();
-  }
-});
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closePhotoViewer();
-  }
-});
-
-/* Loading Screen */
-window.addEventListener("load", function() {
-  setTimeout(function() {
-    document.getElementById("pageLoader")
-      .classList.add("hidden");
-  }, 900);
-});
-</script>
-
+<section id="website-qr" class="qr-section">
+  <div class="section-head"><div><h2>Scan My Website</h2><div class="sub">Open Pandu SK Official by scanning this QR code</div></div></div>
+  <div class="qr-card">
+    <img class="qr-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU0AAAFNAQAAAACsiwBpAAACYklEQVR4nO2bTY7iMBBGX3UihZ37BuEmYU5GjgY3CcvZkV0ihXyzsJ1hejRSb0z3QHkDit+i5CL185Ux8ck1v32WBEcdddRRR/8nFEm6pu+tJkzqIUwAx1PaOEqavtzWp0YbSdIJmgVMGsawmNTTSpK+la1Ph9bx41bD8QfMO0ycD+FnjQkY37G1pAGOfkAbrVhPfB2+wgBHZ6skOzBabR87hu9m65OhlaQexh0y04kg3QwgSOsjDHh5dDYzswM0iwloL7tbJeu5mJlZeQNeGa0BwhZzJm4mzoSxNqC7D0ZfbuuTorEvaLSinvaaHrbXRhJ0Q1Be3hcUb83Ud0MshI5SdMHx1GqqJG/NSqJ3LtBpa8TaK9UKdHnLXVAOTcdbrb8jEnS6ptdhCFrcBWXRdPKLxbCjBaAb8m6rqVpdIyqKsqVb9fnHTydJ6eQ9HZdGswtWtuS7JQXplCVTd0E59C4X9N0AmKCTklgd87K/BSXRVBFVK+ohaAGOp6hLqE8RyV1QHA0TaUxgUbyOAgWc7X2uTdYXNsDRMSwgsy7GH7ohp4BhDItcIyqPhgmTScO4A9Sf96M1USCNvihtwEujuS8gToqjUpqLUohPPBeURO/6gq07PqYEHcWipBq5C8rmAotrH8Y0S6aZK8F5Ty6Wvoutz4rmGxQxF9jh8h53u4HZ3vCKqCT6Ry5IGtGmUUP2jgeiR6HjLnbHA02uRWcfXD4UDWMtk9k+RqQ4SvDWrCyaxwR36ly8x1itd0qFB6LiaL5BMZq9Qb5cCrSX3UMMeGX0rwtb/1z+Fw9HHXXU0WdFfwFQIPPq1Tl56QAAAABJRU5ErkJggg==" alt="QR code to open Pandu SK Official website" width="240" height="240" loading="lazy" decoding="async">
+    <p>Scan with your phone camera</p>
+    <a class="btn" href="https://pandusk.github.io/Panduskofficil-/" target="_blank" rel="noopener">Open Website</a>
+    <p class="qr-url">https://pandusk.github.io/Panduskofficil-/</p>
+  </div>
+</section>
+<footer>© 2027 Pandu SK Official</footer>
 </body>
 </html>
