@@ -1,12 +1,15 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PANDU SK Official</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -14,39 +17,80 @@ body {
   color: white;
   transition: 0.3s;
 }
+
+/* Loading Animation */
+#pageLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: linear-gradient(135deg,#101b3d,#064e3b);
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#pageLoader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(255,255,255,.25);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 header {
   background: linear-gradient(135deg,#101b3d,#3159a8);
   text-align: center;
   padding: 45px 15px;
 }
+
 nav {
   background: white;
   padding: 18px;
   text-align: center;
 }
+
 nav a {
   color: #234b91;
   text-decoration: none;
   margin: 8px;
   font-weight: bold;
 }
+
 main {
   max-width: 1000px;
   margin: auto;
   padding: 20px;
 }
+
 h2, .intro { text-align: center; }
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 20px;
   margin-top: 25px;
 }
+
 .gallery img {
   width: 100%;
   border-radius: 18px;
   box-shadow: 0 5px 18px #0005;
 }
+
 .feature, #about {
   text-align: center;
   margin: 25px auto;
@@ -55,6 +99,7 @@ h2, .intro { text-align: center; }
   background: rgba(255,255,255,0.12);
   border-radius: 15px;
 }
+
 button {
   padding: 12px 20px;
   margin: 8px;
@@ -64,16 +109,20 @@ button {
   color: white;
   cursor: pointer;
 }
+
 input { max-width: 95%; margin: 12px; }
+
 audio, video {
   max-width: 100%;
   width: 100%;
   margin-top: 15px;
 }
+
 .dark { background: #111827; }
 .dark nav { background: #263247; }
 .dark nav a { color: white; }
 .dark .feature, .dark #about { background: #263247; }
+
 footer {
   text-align: center;
   padding: 25px;
@@ -81,7 +130,15 @@ footer {
 }
 </style>
 </head>
+
 <body>
+
+<!-- Loading Screen -->
+<div id="pageLoader">
+  <div class="loader-spinner"></div>
+  <h2>PANDU SK Official</h2>
+  <p>Loading...</p>
+</div>
 
 <header id="home">
   <h1>PANDU SK</h1>
@@ -98,6 +155,7 @@ footer {
 </nav>
 
 <main>
+
 <h2 id="gallery">📸 My Photo Gallery</h2>
 <p class="intro">Welcome to Pandu SK Official</p>
 
@@ -139,6 +197,7 @@ footer {
     <button>Open Instagram</button>
   </a>
 </section>
+
 </main>
 
 <footer>
@@ -159,6 +218,14 @@ document.getElementById("videoFile").onchange = function() {
       URL.createObjectURL(this.files[0]);
   }
 };
+
+// Hide loading screen after website loads
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    document.getElementById("pageLoader").classList.add("hidden");
+  }, 900);
+});
 </script>
+
 </body>
 </html>
